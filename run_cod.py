@@ -6,6 +6,14 @@ from Soup.Soup import Soup
 KEYWORDS = ['дизайн', 'фото', 'web', 'python']
 
 if __name__ == '__main__':
+    """
+    Main script that orchestrates the scraping process:
+    1. Fetch main page HTML.
+    2. Extract article previews.
+    3. Fetch full articles and filter them using KEYWORDS.
+    4. Save the result into a JSON file.
+    5. Print matched articles to console.
+    """
     try:
         markup = APISettings.api_call(APISettings.url).text
         articles_header_text = Soup.recive_main_article_list(markup)
